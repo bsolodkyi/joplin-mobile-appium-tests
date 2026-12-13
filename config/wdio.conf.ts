@@ -24,7 +24,11 @@ export const config: WebdriverIO.Config = {
   outputDir: artifacts,
   services: [['appium', { logPath: artifacts, args: { address: '127.0.0.1' } }]],
   framework: 'mocha',
-  mochaOpts: { ui: 'bdd', timeout: process.env.MOBILE_DEBUG ? 0 : 120_000 },
+  mochaOpts: {
+    ui: 'bdd',
+    timeout: process.env.MOBILE_DEBUG ? 0 : 120_000,
+    ...(process.env.TEST_TAG === 'ui' ? { grep: /(?:^|\s)@ui(?=\s|$)/ } : {}),
+  },
   reporters: ['spec'],
   waitforTimeout: 15_000,
   connectionRetryTimeout: isIosCI ? 180_000 : 240_000,

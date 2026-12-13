@@ -1,7 +1,7 @@
 import { NotesFlow } from '../../flows/notes.flow.js';
 import { searchNoteData } from '../../test-data/notes.js';
 
-describe('Joplin note search', () => {
+describe('@ui Joplin note search', () => {
   it('finds an indexed note and removes it from nonmatching results', async () => {
     const notes = new NotesFlow();
     const { note, matching, nonmatching } = searchNoteData();

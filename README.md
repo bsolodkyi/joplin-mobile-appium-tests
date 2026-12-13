@@ -66,3 +66,20 @@ Open [Checks](https://github.com/Fredd1337/joplin-mobile-appium-tests/actions/wo
 Open this repository folder in VS Code. Run **Joplin: Run Android smoke** or **Joplin: Run iOS smoke** from **Tasks: Run Task**. For a breakpoint, use the corresponding **Debug** launch configuration and set a breakpoint in the spec.
 
 Run `npm run check` to type-check the project. Test failures save a screenshot and native accessibility hierarchy under `artifacts/android/` or `artifacts/ios/`. The same directory contains the Appium server log. Local runtimes, app builds, and test outputs are excluded from Git.
+
+## Run by tag in GitHub Actions
+
+Open **Actions → Checks → Run workflow** and choose `tag: all` or `ui` and a platform (`all`, `android`, or `ios`). The current suite covers the native UI on both platforms.
+
+Use `TEST_TAG=ui npm run test:android` locally to select UI tests.
+
+## Test catalog
+
+The [test catalog](https://bsolodkyi.github.io/joplin-mobile-appium-tests/) lists collected tests, tags, profiles, and source files. It rebuilds on every push to `main`, including merges. The repository's Pages source is **GitHub Actions**.
+
+To preview locally, generate the inventory and serve the folder over HTTP, then open `http://localhost:8000`.
+
+```sh
+npm run catalog:generate
+python3 -m http.server 8000 --directory docs/test-catalog
+```
