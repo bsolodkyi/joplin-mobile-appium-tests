@@ -1,7 +1,7 @@
 import { NotesFlow } from '../../flows/notes.flow.js';
 import { renameNoteData } from '../../test-data/notes.js';
 
-describe('Joplin note editing', () => {
+describe('@ui Joplin note editing', () => {
   it('persists a renamed note and preserves its body', async () => {
     const notes = new NotesFlow();
     const { original, renamed } = renameNoteData();

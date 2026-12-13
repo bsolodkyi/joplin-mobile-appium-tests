@@ -9,6 +9,15 @@ on:
         options: [all, android, ios]
         default: all
 
+      tag:
+        description: Test tag
+        type: choice
+        options: [all, ui]
+        default: all
+
+env:
+  TEST_TAG: ${{ inputs.tag }}
+
 permissions:
   contents: read
 
